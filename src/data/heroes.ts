@@ -8,32 +8,6 @@ export type HeroAsset = {
   tone: string | null;
 };
 export const HEROES: Record<string, HeroAsset[]> = {
-  "Aggie Reseach Finder": [
-    {
-      "src": "/images/HERO Images/Aggie Reseach Finder/Screenshot 2026-05-21 at 11.56.27 AM.png",
-      "isVideo": false,
-      "name": "Screenshot 2026-05-21 at 11.56.27 AM.png",
-      "sdrSrc": null,
-      "thumb": "/thumbs/HERO Images/Aggie Reseach Finder/Screenshot 2026-05-21 at 11.56.27 AM",
-      "tone": "#f8f8e8"
-    },
-    {
-      "src": "/images/HERO Images/Aggie Reseach Finder/Screenshot 2026-05-21 at 11.56.51 AM.png",
-      "isVideo": false,
-      "name": "Screenshot 2026-05-21 at 11.56.51 AM.png",
-      "sdrSrc": null,
-      "thumb": "/thumbs/HERO Images/Aggie Reseach Finder/Screenshot 2026-05-21 at 11.56.51 AM",
-      "tone": "#f8f8f8"
-    },
-    {
-      "src": "/images/HERO Images/Aggie Reseach Finder/Screenshot 2026-05-21 at 11.59.51 AM.png",
-      "isVideo": false,
-      "name": "Screenshot 2026-05-21 at 11.59.51 AM.png",
-      "sdrSrc": null,
-      "thumb": "/thumbs/HERO Images/Aggie Reseach Finder/Screenshot 2026-05-21 at 11.59.51 AM",
-      "tone": "#f8f8e8"
-    }
-  ],
   "Aggies Invent": [
     {
       "src": "/images/HERO Images/Aggies Invent/1763160692555.jpeg",
@@ -150,6 +124,40 @@ export const HEROES: Record<string, HeroAsset[]> = {
       "sdrSrc": null,
       "thumb": "/thumbs/HERO Images/SEC Ignite/ModuStep Presentation/Slide5",
       "tone": "#f8f8f8"
+    }
+  ],
+  "STEM Research Finder": [
+    {
+      "src": "/images/HERO Images/STEM Research Finder/01 Landing.png",
+      "isVideo": false,
+      "name": "01 Landing.png",
+      "sdrSrc": null,
+      "thumb": "/thumbs/HERO Images/STEM Research Finder/01 Landing",
+      "tone": "#f8f8f8"
+    },
+    {
+      "src": "/images/HERO Images/STEM Research Finder/02 All schools.png",
+      "isVideo": false,
+      "name": "02 All schools.png",
+      "sdrSrc": null,
+      "thumb": "/thumbs/HERO Images/STEM Research Finder/02 All schools",
+      "tone": "#f8f8f8"
+    },
+    {
+      "src": "/images/HERO Images/STEM Research Finder/03 Texas A&M.png",
+      "isVideo": false,
+      "name": "03 Texas A&M.png",
+      "sdrSrc": null,
+      "thumb": "/thumbs/HERO Images/STEM Research Finder/03 Texas A&M",
+      "tone": "#f8f8e8"
+    },
+    {
+      "src": "/images/HERO Images/STEM Research Finder/04 MIT.png",
+      "isVideo": false,
+      "name": "04 MIT.png",
+      "sdrSrc": null,
+      "thumb": "/thumbs/HERO Images/STEM Research Finder/04 MIT",
+      "tone": "#f8f8e8"
     }
   ],
   "TEXE": [

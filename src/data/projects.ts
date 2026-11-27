@@ -50,7 +50,7 @@ export const PROJECTS: Project[] = [
       "Run the synthesis route end to end: ball milling and sieving the coke, catalyst mixing, pellet pressing, tube-furnace graphitization, and acid washing to strip residual iron.",
       "My part of the project is the lower-temperature, shorter-hold side: parameter studies across temperature, hold time, catalyst and additive loading, and pellet geometry.",
       "Characterize samples by X-ray diffraction myself (RPD-Research certified, XRD facility trained).",
-      "Built the XRD Degree-of-Graphitization Analyzer: Pseudo-Voigt (002) deconvolution, Bragg d-spacing, and Maire–Mering analysis, replacing the lab's manual peak fit. It agrees with expert hand fits to within about 1%, and the lab adopted it as its source of DG values.",
+      "Built the XRD Degree-of-Graphitization Analyzer: Pseudo-Voigt (002) deconvolution, Bragg d-spacing, and Maire–Mering analysis, replacing the lab's manual peak fit. It agrees with expert hand fits to within about 1%, and the lab adopted it as its source of DG values. The poster on it won 1st place at the 2026 AIChE Undergraduate Student Poster Competition.",
       "Modeled industrial calciner residence time and compared roller compaction and briquetting as binder-free pellet-forming routes for scale-up.",
       "Specific results stay off this page while the group's patent process runs.",
     ],
@@ -64,6 +64,7 @@ export const PROJECTS: Project[] = [
     ],
     metrics: [
       { label: "Funding", value: "ARPA-E" },
+      { label: "AIChE 2026 poster", value: "1st Place" },
       { label: "Characterization", value: "XRD" },
       { label: "Furnace", value: "to 1,600 °C" },
     ],
@@ -87,12 +88,12 @@ export const PROJECTS: Project[] = [
     period: "January 2026 — Present",
     scale: "digital",
     tagline:
-      "A research-discovery platform that matches students to faculty by research interest. It started as the Aggie Research Finder at Texas A&M and now covers 7,864 STEM faculty across 8 universities, with 3,000+ users.",
+      "A research-discovery platform that matches students to faculty by research interest. It started as the Aggie Research Finder at Texas A&M and now covers 9,088 STEM faculty across 9 universities, with 3,000+ users.",
     summary:
-      "7,864 faculty across 8 universities, 3,000+ users.",
+      "9,088 faculty across 9 universities, 3,000+ users.",
     body: [
       "Co-founded the platform: upload a résumé, enter research interests, and get matched to faculty by where you want to go rather than where you have been, with an outreach email drafted in one click.",
-      "Grew it from a Texas A&M tool into a multi-tenant platform with per-school branding: Texas A&M, Rice, UT Austin, UT Dallas, MIT, Harvard, Michigan, and UCLA.",
+      "Grew it from a Texas A&M tool into a multi-tenant platform with per-school branding: Texas A&M, Rice, UT Austin, UT Dallas, MIT, Harvard, Michigan, UCLA, and Florida.",
       "Faculty profiles come from per-school crawlers; matching runs on a FastAPI backend with the Claude API.",
     ],
     stack: [
@@ -105,11 +106,11 @@ export const PROJECTS: Project[] = [
       "Tailwind",
     ],
     metrics: [
-      { label: "Faculty indexed", value: "7,864" },
+      { label: "Faculty indexed", value: "9,088" },
       { label: "Users", value: "3,000+" },
-      { label: "Universities", value: "8" },
+      { label: "Universities", value: "9" },
     ],
-    heroes: H["Aggie Reseach Finder"] ?? [],
+    heroes: H["STEM Research Finder"] ?? [],
     link: {
       label: "stemresearchfinder.tech",
       href: "https://stemresearchfinder.tech",
@@ -269,7 +270,7 @@ export const PROJECTS: Project[] = [
     role: "Cohort Member, one of 40",
     org: "Mays Business School, Texas A&M",
     location: "College Station, TX · Bay Area, CA",
-    period: "August 2025 — Present",
+    period: "October 2024 — Present",
     scale: "creative",
     tagline:
       "A 40-student cohort on technology commercialization, venture capital, and corporate strategy. Spring 2026 included a Bay Area trip to LinkedIn, Google, Meta, Perplexity, Roku, and Visa.",
@@ -294,6 +295,14 @@ export const PROJECTS: Project[] = [
 
 export const EXPERIENCES = [
   {
+    role: "R&D Intern (Incoming)",
+    org: "PepsiCo · Plano, TX",
+    period: "Summer 2027",
+    bullets: [
+      "Joining PepsiCo's R&D internship program for Summer 2027.",
+    ],
+  },
+  {
     role: "Undergraduate Researcher, Green Lab",
     org: "Artie McFerrin Dept. of Chemical Engineering, Texas A&M",
     period: "Feb 2026 — Present",
@@ -301,6 +310,7 @@ export const EXPERIENCES = [
       "Catalytic graphitization of petroleum coke into battery-grade anode graphite (ARPA-E, with NETL and Oxbow Carbon).",
       "Run synthesis end to end, from ball milling to tube-furnace graphitization and acid washing; characterize by XRD myself.",
       "Built the XRD analyzer the lab uses for degree of graphitization, and a furnace program calculator for bench work.",
+      "1st Place, AIChE 2026 Undergraduate Student Poster Competition (Minneapolis) for the XRD analysis work.",
     ],
   },
   {
@@ -309,7 +319,7 @@ export const EXPERIENCES = [
     period: "Jan 2026 — Present",
     bullets: [
       "Co-founded a research-discovery platform; grew it to 3,000+ users.",
-      "Expanded from Texas A&M to 8 universities and 7,864 STEM faculty.",
+      "Expanded from Texas A&M to 9 universities and 9,088 STEM faculty.",
     ],
   },
   {
@@ -346,33 +356,10 @@ export const EXPERIENCES = [
       "2nd Place Overall. Proposed fail-safes and risk mitigation for air-cooled heat exchanger systems.",
     ],
   },
-  {
-    role: "Student Videographer",
-    org: "TAMU School of Performance, Visualization & Fine Arts",
-    period: "Aug 2025 — Jan 2026",
-    bullets: [
-      "Cinema cameras, audio, and lighting for university performances; color grading and multi-cam editing.",
-    ],
-  },
-  {
-    role: "IT Support Intern, Kyle Field",
-    org: "Texas A&M Athletics",
-    period: "Aug 2024 — May 2025",
-    bullets: [
-      "Supported 350+ point-of-sale systems (Oracle MICROS terminals and enterprise iPads) across a 102,000-seat stadium.",
-    ],
-  },
-  {
-    role: "HowdyHack 2024",
-    org: "TAMUhack",
-    period: "September 2024",
-    bullets: [
-      "Hackathon project: a TensorFlow neural network in Python predicting horse-race placements.",
-    ],
-  },
 ];
 
 export const AWARDS = [
+  "1st Place: AIChE Undergraduate Student Poster Competition, 2026 Annual Meeting (Minneapolis)",
   "Phi Kappa Phi Gathright/Dean's Excellence Award, 2026",
   "Omega Chi Epsilon, Chemical Engineering Honor Society",
   "Lechner Scholar",
