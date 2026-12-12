@@ -17,6 +17,8 @@ rm -rf "$rel.tmp"
 cp -a .next/standalone "$rel.tmp"
 mkdir -p "$rel.tmp/.next"
 cp -a .next/static "$rel.tmp/.next/static"
+# Next traces some of public/ into standalone; drop that partial copy, or cp nests public/public
+rm -rf "$rel.tmp/public"
 cp -al public "$rel.tmp/public"   # hard links: the 400 MB of images cost nothing per release
 rm -rf "$rel"
 mv "$rel.tmp" "$rel"
