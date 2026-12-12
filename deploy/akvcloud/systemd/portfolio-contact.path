@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch the akvaithi.page contact inbox
+
+[Path]
+PathModified=/srv/fast/apps/portfolio/releases/contact-inbox.jsonl
+Unit=portfolio-contact.service
+
+[Install]
+WantedBy=multi-user.target

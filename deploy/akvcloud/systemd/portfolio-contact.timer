@@ -1,0 +1,10 @@
+[Unit]
+Description=Retry forwarding akvaithi.page contact notes to Synth
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+Unit=portfolio-contact.service
+
+[Install]
+WantedBy=timers.target

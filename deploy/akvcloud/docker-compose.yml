@@ -6,6 +6,8 @@
 #   releases/current     symlink to the live release
 #   photos/              Cloud 9 runs: <run>/*.jpg originals, <run>/web/*.webp, zips/
 #   contact.env          optional: where contact-form notes go (see src/app/api/contact/route.ts)
+#   contact-forwarded    how many inbox notes have reached Synth (contact-forward.sh, run by
+#                        systemd/portfolio-contact.{path,timer}: each note becomes a Synth message and a Note)
 name: portfolio
 
 x-logging: &logging

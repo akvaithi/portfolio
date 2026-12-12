@@ -1,0 +1,9 @@
+[Unit]
+Description=Forward akvaithi.page contact notes to Synth (message + Notes)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=akvaithi
+ExecStart=/srv/fast/apps/portfolio/repo/deploy/akvcloud/contact-forward.sh
