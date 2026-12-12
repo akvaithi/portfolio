@@ -44,3 +44,7 @@ next-env.d.ts
 _inspiration.png
 scripts/scroll-shot.mjs
 scripts/dbg.mjs
+
+# the Materialize IX prototype and its handoff: local reference for scripts/port-engines.py.
+# Not published: the prototype still carries stand-in copy that was dropped from the site.
+/design/

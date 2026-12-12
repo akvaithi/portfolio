@@ -6,9 +6,9 @@ import { useEffect, useState } from "react";
 import { MagneticLink } from "./Magnetic";
 
 const links = [
-  { href: "/professional", label: "Work" },
-  { href: "/creative", label: "Photography" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#eng", label: "Work" },
+  { href: "/#photo", label: "Photography" },
+  { href: "/#sign", label: "Contact" },
 ];
 
 export function Nav() {

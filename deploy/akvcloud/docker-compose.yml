@@ -5,6 +5,7 @@
 #   releases/<sha>/      self-contained Next.js server (standalone + static + public)
 #   releases/current     symlink to the live release
 #   photos/              Cloud 9 runs: <run>/*.jpg originals, <run>/web/*.webp, zips/
+#   contact.env          optional: where contact-form notes go (see src/app/api/contact/route.ts)
 name: portfolio
 
 x-logging: &logging
@@ -23,6 +24,11 @@ services:
       PORT: "3000"
       HOSTNAME: 0.0.0.0
       NEXT_TELEMETRY_DISABLED: "1"
+    # Contact form delivery (CONTACT_NTFY_TOPIC, optional CONTACT_NTFY_SERVER / _TOKEN /
+    # CONTACT_INBOX). Without the file the site still runs and the form offers email instead.
+    env_file:
+      - path: /srv/fast/apps/portfolio/contact.env
+        required: false
     # releases/ is writable only so Next can keep its image-optimizer cache
     volumes:
       - /srv/fast/apps/portfolio/releases:/srv/releases

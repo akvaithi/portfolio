@@ -9,9 +9,9 @@ const CHANNELS = [
 
 const PAGES = [
   { label: "Home", href: "/" },
-  { label: "Work", href: "/professional" },
-  { label: "Photography", href: "/creative" },
-  { label: "Contact", href: "/contact" },
+  { label: "Work", href: "/#eng" },
+  { label: "Photography", href: "/#photo" },
+  { label: "Contact", href: "/#sign" },
 ];
 
 export function Footer() {

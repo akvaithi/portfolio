@@ -1,52 +1,72 @@
-# akvaithi.page — personal portfolio
+# akvaithi.page
 
-The portfolio site for [Arun Vaithianathan](https://linkedin.com/in/akvaithi) — chemical engineer, control-systems builder, and commercial photographer at Texas A&M.
+The portfolio of [Arun Vaithianathan](https://linkedin.com/in/akvaithi): chemical engineering at Texas A&M,
+the software behind it, and photography.
 
-Built across four pages — **Home · Professional · Creative · Contact** — with editorial-dark visual direction, smooth scroll, cinematic image rotations, and an iridescent accent palette.
+One front page, built from the **Materialize IX** design: a WebGL intro in which petroleum coke becomes a
+graphite lattice, a screen of code, a film strip and finally a developed portrait; project cards that
+materialize from dots and unroll into drawing sheets (with data sheets, exploded views and a CAD cursor);
+a revision table for experience; an aperture that opens onto the photography; a light table of every photo;
+video previews; and a contact title block with a print-order envelope. Cloud 9 run galleries live at
+`/creative/cloud9`. The old `/professional`, `/creative` and `/contact` pages redirect to the front page's sections.
 
 ## Stack
 
-- **Next.js 16** (App Router, Turbopack) + **React 19** + **TypeScript**
-- **Tailwind v4** for styling
-- **Framer Motion** for entrance reveals, page transitions, and magnetic hover
-- **Lenis** for the smooth-scroll layer
-- A typed photo + hero catalog generated from `public/images/`
+Next.js 16 (App Router, Turbopack), React 19, TypeScript, GSAP (SplitText). The front page's engines are
+plain JavaScript on canvas and WebGL. Cloud 9 keeps the earlier Tailwind design.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| **All copy and records** (projects, data sheets, experience, resume sheet, photos, videos, links) | `src/content/site.ts` |
+| Front page markup, server-rendered | `src/app/(site)/page.tsx` |
+| Front page styles | `src/app/(site)/home.css` |
+| Engine loader (client) | `src/app/(site)/Engines.tsx` |
+| Engines, card drawings, page wiring | `src/engine/lab.js`, `src/engine/motifs.js`, `src/engine/main.js` |
+| Contact form endpoint | `src/app/api/contact/route.ts` |
+| Cloud 9 (own root layout) | `src/app/(legacy)/` |
+| Intro portrait, project images, OG photo | `public/site/` |
+| Photos and thumbnails | `public/images/`, `public/thumbs/` (`node scripts/build-catalog.mjs`) |
+
+Every word is server-rendered, so the page reads fully without JavaScript (the full project records show
+in place of the drawing sheets). With JavaScript, `Engines.tsx` decodes the portrait and prints, then binds
+the engines to the existing markup.
+
+**Content rules** are at the top of `src/content/site.ts`: the graphitization research stays at the public
+level (no temperatures, yields, additives or run data), every claim keeps its honest scope, no new numbers,
+no phone number or other sensitive details, and no em dashes.
+
+### Changing the engines
+
+`src/engine/lab.js` holds the engines (first ported from the prototype, now edited directly),
+`src/engine/motifs.js` the engineering card drawings, and `src/engine/main.js` the page wiring.
+`design/` keeps the original prototype and its handoff notes locally and is git-ignored.
 
 ## Development
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build — all four pages prerender as static
+npm run dev          # http://localhost:3000
+npm run build
+npm run test:e2e     # smoke test in the installed Chrome; BASE=http://localhost:3000 by default
 ```
 
-## Asset pipeline
+Design-only toggles from the prototype work in development only, from the address bar: `?theme=light|dark`,
+`?at=18:30` (sun position), `?wb=`, `?sun=0`, `?cad=0`, `?ring=zoom`, `?len=short`, and so on.
 
-The Creative gallery and the Professional case-study heroes are sourced from `public/images/`. Whenever the folder contents change, regenerate the typed catalog:
+## Contact form
 
-```bash
-node scripts/build-catalog.mjs
-```
+`POST /api/contact` takes JSON from the page or a plain form post (no JavaScript), checks a hidden field, the
+time on the page, lengths and a per-address rate limit, then delivers through whichever of these is set:
 
-This writes `src/data/photos.ts` and `src/data/heroes.ts`, which the pages consume directly.
+| Variable | Use |
+|---|---|
+| `CONTACT_NTFY_TOPIC` | ntfy topic for a push per note (`CONTACT_NTFY_SERVER`, default ntfy.sh; `CONTACT_NTFY_TOKEN` for a protected topic) |
+| `CONTACT_INBOX` | path of a JSONL file to append each note to |
 
-### HDR + SDR pairing
-
-Source files in `public/images/` are HDR AVIFs. Multiple HDR images on the same screen saturates the EDR (Extended Dynamic Range) GPU pipeline on macOS, causing tab freezes. To get HDR where it shines without breaking the rest of the site, the runtime targets HDR **only on page heroes and the gallery lightbox** (one HDR image at a time, full-bleed).
-
-For each AVIF you want to show in HDR, export a sibling SDR fallback into the same directory with a `.sdr.webp` (preferred) or `.sdr.jpg` extension:
-
-```
-public/images/2025/Landscapes/
-  Landscapes - 01 of 48.avif       ← HDR source (gain-map-free preferred)
-  Landscapes - 01 of 48.sdr.webp   ← SDR fallback
-```
-
-After dropping in new variants, re-run `node scripts/build-catalog.mjs`. The catalog will pair them automatically and emit them in `photos.ts` / `heroes.ts`. The runtime `<HDRImage>` then renders a `<picture>` with a `(dynamic-range: high)` media query — HDR displays get the AVIF, everything else gets the optimized SDR path.
-
-**If an AVIF has no SDR sibling**, the image still renders — just via Next.js's image optimizer, which transcodes to SDR WebP on the fly. Safe by default.
-
-**Multi-image surfaces** (the home mosaic, the creative gallery thumbnails, professional carousels) are intentionally SDR-only regardless of sibling presence, to keep the EDR composer from saturating.
+With neither set it answers 503 and the page offers the email address instead. On akvcloud the variables come
+from `/srv/fast/apps/portfolio/contact.env` (optional; see the compose file).
 
 ## Deployment
 
@@ -66,4 +86,5 @@ releases, so rolling back is a symlink change plus `docker restart portfolio-app
 
 ## License
 
-All code is MIT-licensed. Photography and hero imagery in `public/images/` is © Arun Vaithianathan — all rights reserved.
+All code is MIT-licensed, except the GSAP library (GreenSock standard license). Photography in `public/images/`
+and `public/site/` is © Arun Vaithianathan, all rights reserved.
