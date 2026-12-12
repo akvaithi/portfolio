@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
-import { SITE } from "@/content/site";
+import { PORTRAIT, SITE } from "@/content/site";
 import "./home.css";
 
 // The front page has its own root layout (Cloud 9 keeps the old one, under (legacy)),
@@ -30,10 +30,13 @@ const personJsonLd = {
   name: SITE.name,
   alternateName: ["Arun Keshav Vaithianathan", "akvaithi"],
   url: SITE.url,
-  image: `${SITE.url}/opengraph-image`,
+  // a real photo, which is what Google wants for a person; the generated OG card has a hashed URL
+  image: `${SITE.url}${PORTRAIT.src}`,
+  description: SITE.description,
   email: `mailto:${SITE.email}`,
   jobTitle: "Chemical Engineering Student · Undergraduate Researcher · Photographer",
   affiliation: [{ "@type": "CollegeOrUniversity", name: "Texas A&M University", url: "https://www.tamu.edu" }],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Texas A&M University", url: "https://www.tamu.edu" },
   knowsAbout: ["Chemical Engineering", "Battery Materials", "Catalytic Graphitization", "X-ray Diffraction", "Control Systems", "Software", "Photography"],
   sameAs: [SITE.links.linkedin, SITE.links.github, SITE.links.youtube, SITE.links.instagram],
 };
