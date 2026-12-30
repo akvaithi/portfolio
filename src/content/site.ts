@@ -663,7 +663,7 @@ export const EXPERIENCE: Experience[] = [
     slug: "aggiesintech",
     t: "Aggies in Tech cohort",
     where: "Mays Business School",
-    when: "2024 to now",
+    when: "2025 to now",
     motif: "dots",
     role: "Cohort member, one of 40",
     sum: "A 40-student cohort at Texas A&M's Mays Business School on technology commercialization, venture capital and corporate strategy.",
@@ -723,7 +723,7 @@ export const CV: [string, [string, string, string][]][] = [
       ["Co-founder, STEM Research Finder", "9,088 faculty across 9 universities, 3,000+ users", "2026 to now"],
       ["Engineering lead, GNC subteam, Team Oceanus", "Control software and simulation for a 6-DoF ROV", "2025 to now"],
       ["Fellow, TEX-E at Greentown Labs", "Climate-tech assessment; committee co-lead across four universities", "2025 to 2026"],
-      ["Aggies in Tech, Mays Business School", "One of 40 in the cohort; Business & Technology Certificate in progress", "2024 to now"],
+      ["Aggies in Tech, Mays Business School", "One of 40 in the cohort; Business & Technology Certificate in progress", "2025 to now"],
     ],
   ],
   [
